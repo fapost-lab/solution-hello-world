@@ -1,26 +1,15 @@
-// Temporary hand-rolled build. A Vite preset (`@fapost/vite-plugin-solution`) will replace this file and
-// scripts/write-manifest.mjs; until it exists a Solution builds its bundle in library mode with Core's shared
-// specifiers kept external (docs.fapost.in/extending/console-ui, "Building the bundle").
+// The console UI bundle in dist/, built with FaPost's Vite preset: it keeps vue, @inertiajs/vue3 and the kit external
+// for the console's import map, and writes dist/fapost-ui.json (docs.fapost.in/extending/console-ui).
+// The Solution id comes from composer.json (`extra.fapost.id`).
+import fapostSolution from '@fapost/vite-plugin-solution'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-    plugins: [vue()],
-    build: {
-        outDir: 'dist',
-        emptyOutDir: true,
-        lib: {
-            entry: { home: 'resources/js/pages/Home.vue' },
-            formats: ['es'],
-        },
-        rollupOptions: {
-            // One Vue, one Inertia and one kit on the page: the console's import map supplies them.
-            external: ['vue', '@inertiajs/vue3', /^@fapost\/ui(\/|$)/],
-            output: {
-                entryFileNames: 'assets/[name]-[hash].js',
-                chunkFileNames: 'assets/[name]-[hash].js',
-                assetFileNames: 'assets/[name]-[hash][extname]',
-            },
-        },
-    },
+    plugins: [
+        vue(),
+        fapostSolution({
+            pages: { Home: 'resources/js/pages/Home.vue' },
+        }),
+    ],
 })

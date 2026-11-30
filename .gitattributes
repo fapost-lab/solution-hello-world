@@ -2,7 +2,6 @@ dist/** linguist-generated
 package-lock.json -diff
 /.github export-ignore
 /tests export-ignore
-/scripts export-ignore
 /resources export-ignore
 /package.json export-ignore
 /package-lock.json export-ignore
