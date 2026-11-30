@@ -8,7 +8,7 @@
     },
     "devDependencies": {
         "@fapost/ui": "0.1.0",
-        "@fapost/vite-plugin-solution": "file:../vite-plugin-solution",
+        "@fapost/vite-plugin-solution": "0.1.0",
         "@inertiajs/vue3": "3.7.1",
         "@vitejs/plugin-vue": "6.0.9",
         "vite": "8.3.0",

@@ -96,9 +96,6 @@ the versions Core ships, so imports resolve against the real kit; the `kit`, `vu
 `fapost-ui.json` come from those installed versions, and Core refuses to activate the Solution when its own versions
 fall outside them. Commit the result; CI rebuilds it and fails if it differs from the committed files.
 
-> Until the preset's first release is on npm, `package.json` takes it from a checkout next to this one
-> (`file:../vite-plugin-solution`, as in Core's `packages/`).
-
 ## Run the tests
 
 The tests boot Core's real application with this package installed, through Core's testing kit, so run them
